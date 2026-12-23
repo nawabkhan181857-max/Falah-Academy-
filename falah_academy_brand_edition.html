@@ -1,0 +1,1170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Falah Academy — Mixed-Topic Courses & Mentorship</title>
+  <!-- Editorial & UI Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'sans-serif'],
+            serif: ['"Fraunces"', 'Georgia', 'serif'],
+          },
+          colors: {
+            brand: {
+              ivory: '#F9F6F0',
+              sand: '#EFE9DD',
+              emerald: '#0B5D52',
+              emeraldDeep: '#07423A',
+              emeraldMint: '#DDF3EE',
+              gold: '#C48A2A',
+              goldSoft: '#FDF4E3',
+              ink: '#0F2321',
+              muted: '#4D615E',
+            },
+          },
+          boxShadow: {
+            editorial: '0 20px 50px -18px rgba(15, 35, 33, 0.14)',
+            card: '0 10px 30px -12px rgba(15, 35, 33, 0.08)',
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+    .animate-float-slow {
+      animation: floatSlow 5.5s ease-in-out infinite;
+    }
+    @keyframes toastIn {
+      from { opacity: 0; transform: translateY(12px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .toast-in {
+      animation: toastIn 0.22s ease-out forwards;
+    }
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #F9F6F0; }
+    ::-webkit-scrollbar-thumb { background: #C8D3D0; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #94A8A4; }
+  </style>
+</head>
+<body class="bg-brand-ivory text-brand-ink antialiased selection:bg-brand-emeraldMint selection:text-brand-emeraldDeep">
+
+  <!-- Announcement Strip -->
+  <div class="bg-brand-emeraldDeep text-white">
+    <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-center gap-x-3 gap-y-1 px-4 py-2 text-xs font-medium sm:text-[13px]">
+      <span class="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-200">
+        <span class="h-1.5 w-1.5 rounded-full bg-emerald-300"></span>
+        ALL 6 COURSES AVAILABLE NOW
+      </span>
+      <span>Free instant starters + Paid mentorship cohorts — direct WhatsApp enrollment at <strong>+923301258325</strong>.</span>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 right-5 z-[70] hidden toast-in" role="status" aria-live="polite">
+    <div class="flex items-center gap-2.5 rounded-2xl border border-white/15 bg-brand-ink px-4 py-3 text-sm font-medium text-white shadow-2xl">
+      <span class="h-2 w-2 rounded-full bg-emerald-400"></span>
+      <span id="toastMessage">Done</span>
+    </div>
+  </div>
+
+  <!-- Sticky Glass Header -->
+  <header class="sticky top-0 z-40 border-b border-brand-ink/10 bg-brand-ivory/85 backdrop-blur-xl">
+    <div class="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3.5 sm:px-6 lg:px-8">
+      <!-- Brand -->
+      <a href="#" class="group flex items-center gap-3">
+        <div class="flex h-11 w-11 items-center justify-center rounded-2xl bg-gradient-to-br from-brand-emerald to-brand-emeraldDeep text-white shadow-sm transition group-hover:scale-[1.03]">
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 21s-7-4.4-9.3-8.3A5.5 5.5 0 0 1 12 6.3a5.5 5.5 0 0 1 9.3 6.4C19 16.6 12 21 12 21Z" />
+            <path d="M8.5 13.5h7" />
+            <path d="M12 10v7" />
+          </svg>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="font-serif text-xl font-bold tracking-tight text-brand-ink">Falah</span>
+            <span class="hidden rounded-md bg-brand-goldSoft px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-brand-gold sm:inline-block">Academy</span>
+          </div>
+          <p class="text-[11px] font-medium text-brand-muted">Welfare • Skills • Real Outcomes</p>
+        </div>
+      </a>
+
+      <!-- Nav -->
+      <nav class="hidden items-center gap-7 text-sm font-semibold text-brand-muted lg:flex" aria-label="Primary">
+        <a href="#courses" class="transition hover:text-brand-emerald">Courses</a>
+        <a href="#outcomes" class="transition hover:text-brand-emerald">Outcomes</a>
+        <a href="#how-it-works" class="transition hover:text-brand-emerald">How It Works</a>
+        <a href="#faq" class="transition hover:text-brand-emerald">FAQ</a>
+        <a href="#contact" class="transition hover:text-brand-emerald">Contact</a>
+      </nav>
+
+      <!-- Actions -->
+      <div class="flex items-center gap-2">
+        <button
+          type="button"
+          onclick="focusCourseSearch()"
+          class="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-brand-ink/15 bg-white text-brand-ink transition hover:border-brand-emerald hover:text-brand-emerald"
+          aria-label="Search courses"
+          title="Search courses"
+        >
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        </button>
+
+        <button
+          type="button"
+          onclick="openSavedDrawer()"
+          class="relative inline-flex items-center gap-2 rounded-xl border border-brand-ink/15 bg-white px-3.5 py-2.5 text-xs font-bold text-brand-ink transition hover:border-brand-emerald hover:text-brand-emerald sm:text-sm"
+        >
+          <svg class="h-4 w-4 text-brand-gold" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 2a2 2 0 0 0-2 2v18l8-4 8 4V4a2 2 0 0 0-2-2H6Z"/></svg>
+          <span class="hidden sm:inline">Saved</span>
+          <span id="savedCountBadge" class="inline-flex h-5 min-w-[20px] items-center justify-center rounded-full bg-brand-emeraldMint px-1.5 text-[11px] font-extrabold text-brand-emeraldDeep">0</span>
+        </button>
+
+        <button
+          type="button"
+          onclick="openEnrollModal(null)"
+          class="inline-flex items-center gap-2 rounded-xl bg-brand-emerald px-4 py-2.5 text-xs font-bold text-white shadow-sm transition hover:bg-brand-emeraldDeep active:scale-[0.99] sm:text-sm"
+        >
+          <span>Enroll via WhatsApp</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Editorial Hero -->
+    <section class="relative overflow-hidden border-b border-brand-ink/10 bg-gradient-to-b from-brand-ivory via-white to-brand-ivory">
+      <div class="pointer-events-none absolute -right-24 -top-24 h-80 w-80 rounded-full bg-brand-emeraldMint/60 blur-3xl"></div>
+      <div class="pointer-events-none absolute -left-24 bottom-0 h-72 w-72 rounded-full bg-brand-goldSoft blur-3xl"></div>
+
+      <div class="relative mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8">
+        <div class="grid items-center gap-12 lg:grid-cols-12">
+          <!-- Copy -->
+          <div class="lg:col-span-7">
+            <div class="inline-flex items-center gap-2 rounded-full border border-brand-emerald/20 bg-brand-emeraldMint/70 px-3.5 py-1.5 text-xs font-bold text-brand-emeraldDeep">
+              <span>Mixed Free + Paid Curriculum</span>
+              <span>•</span>
+              <span>Pakistan &amp; Global Learners</span>
+            </div>
+
+            <h1 class="mt-5 font-serif text-4xl font-bold tracking-tight text-brand-ink sm:text-5xl lg:text-[3.55rem] lg:leading-[1.08]">
+              Seekho practical skills, <span class="italic text-brand-emerald">apni pehchan</span> &amp; rozi banao.
+            </h1>
+
+            <p class="mt-5 max-w-2xl text-base leading-relaxed text-brand-muted sm:text-lg">
+              <strong>Falah</strong> aik multi-topic online academy hai jahan <strong>free starter courses</strong> se foundation banti hai aur <strong>paid practical tracks</strong> se portfolio, automation, aur client readiness milti hai. Sab courses abhi <strong>Available Now</strong> hain.
+            </p>
+
+            <!-- Quick Category Pills -->
+            <div class="mt-6 flex flex-wrap gap-2">
+              <button type="button" onclick="jumpToCategory('AI & Automation')" class="rounded-xl border border-brand-ink/15 bg-white px-3.5 py-2 text-xs font-semibold text-brand-ink transition hover:border-brand-emerald hover:bg-brand-emeraldMint/40">AI &amp; Automation</button>
+              <button type="button" onclick="jumpToCategory('Design & Video')" class="rounded-xl border border-brand-ink/15 bg-white px-3.5 py-2 text-xs font-semibold text-brand-ink transition hover:border-brand-emerald hover:bg-brand-emeraldMint/40">Design &amp; Video</button>
+              <button type="button" onclick="jumpToCategory('Web & Tech')" class="rounded-xl border border-brand-ink/15 bg-white px-3.5 py-2 text-xs font-semibold text-brand-ink transition hover:border-brand-emerald hover:bg-brand-emeraldMint/40">Web &amp; Tech</button>
+              <button type="button" onclick="jumpToCategory('Freelancing & Career')" class="rounded-xl border border-brand-ink/15 bg-white px-3.5 py-2 text-xs font-semibold text-brand-ink transition hover:border-brand-emerald hover:bg-brand-emeraldMint/40">Freelancing &amp; Career</button>
+            </div>
+
+            <!-- CTAs -->
+            <div class="mt-8 flex flex-wrap items-center gap-3.5">
+              <a href="#courses" class="inline-flex items-center justify-center rounded-2xl bg-brand-ink px-6 py-3.5 text-sm font-bold text-white shadow-sm transition hover:bg-brand-emeraldDeep">
+                Explore All 6 Courses
+              </a>
+              <button type="button" onclick="openCurriculumModal('ai-video-capcut')" class="inline-flex items-center justify-center gap-2 rounded-2xl border border-brand-ink/20 bg-white px-5 py-3.5 text-sm font-bold text-brand-ink transition hover:border-brand-emerald hover:text-brand-emerald">
+                <span>Try Free Lesson Preview</span>
+              </button>
+            </div>
+
+            <!-- Trust Stats -->
+            <div class="mt-10 grid grid-cols-3 gap-4 border-t border-brand-ink/10 pt-6 sm:max-w-lg">
+              <div>
+                <p class="font-serif text-2xl font-bold text-brand-ink sm:text-3xl">6 / 6</p>
+                <p class="text-xs font-medium text-brand-muted">Courses Available</p>
+              </div>
+              <div>
+                <p class="font-serif text-2xl font-bold text-brand-emerald sm:text-3xl">3 Free</p>
+                <p class="text-xs font-medium text-brand-muted">Instant Access Tracks</p>
+              </div>
+              <div>
+                <p class="font-serif text-2xl font-bold text-brand-gold sm:text-3xl">1-on-1</p>
+                <p class="text-xs font-medium text-brand-muted">WhatsApp Desk</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Animated Editorial Preview Card -->
+          <div class="lg:col-span-5">
+            <div class="animate-float-slow rounded-[2rem] border border-brand-ink/12 bg-white p-6 shadow-editorial sm:p-7">
+              <div class="flex items-center justify-between">
+                <span class="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-3 py-1 text-xs font-bold text-emerald-800 border border-emerald-200">
+                  <span class="h-2 w-2 rounded-full bg-emerald-500"></span>
+                  Available Now
+                </span>
+                <span class="text-xs font-semibold text-brand-muted">Featured Cohort</span>
+              </div>
+
+              <!-- Inline SVG Editorial Artwork -->
+              <div class="mt-5 overflow-hidden rounded-2xl border border-brand-ink/10 bg-gradient-to-br from-brand-emeraldDeep via-brand-emerald to-teal-700 p-5 text-white">
+                <svg class="h-28 w-full" viewBox="0 0 420 120" fill="none" aria-hidden="true">
+                  <rect x="0" y="0" width="420" height="120" rx="14" fill="rgba(255,255,255,0.06)"/>
+                  <circle cx="355" cy="26" r="54" fill="rgba(253,244,227,0.14)"/>
+                  <rect x="22" y="22" width="170" height="12" rx="6" fill="rgba(255,255,255,0.88)"/>
+                  <rect x="22" y="44" width="124" height="8" rx="4" fill="rgba(255,255,255,0.55)"/>
+                  <rect x="22" y="72" width="84" height="26" rx="10" fill="#C48A2A"/>
+                  <text x="41" y="89" fill="#FFFFFF" font-size="12" font-weight="700" font-family="Plus Jakarta Sans, sans-serif">MIXED LMS</text>
+                  <path d="M265 86 L296 58 L322 76 L362 36" stroke="#DDF3EE" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                  <circle cx="362" cy="36" r="6" fill="#FDF4E3"/>
+                </svg>
+                <div class="mt-3 flex items-end justify-between">
+                  <div>
+                    <p class="text-xs uppercase tracking-wider text-emerald-200">Curriculum Standard</p>
+                    <p class="mt-0.5 text-lg font-bold">Projects + Templates + Mentorship</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="mt-5 space-y-3">
+                <div class="flex items-center justify-between rounded-xl bg-brand-ivory px-4 py-3 text-xs">
+                  <span class="font-semibold text-brand-ink">Free Starter Tracks</span>
+                  <span class="font-bold text-emerald-700">Instant Preview &amp; Enroll</span>
+                </div>
+                <div class="flex items-center justify-between rounded-xl bg-brand-ivory px-4 py-3 text-xs">
+                  <span class="font-semibold text-brand-ink">Paid Cohort Tracks</span>
+                  <span class="font-bold text-brand-gold">WhatsApp Seat Booking</span>
+                </div>
+              </div>
+
+              <button type="button" onclick="openEnrollModal('n8n-ai-agents')" class="mt-5 w-full rounded-xl bg-brand-emerald py-3 text-sm font-bold text-white transition hover:bg-brand-emeraldDeep">
+                Book Paid Cohort on WhatsApp
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Courses Section -->
+    <section id="courses" class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+      <div class="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+        <div>
+          <p class="text-xs font-extrabold uppercase tracking-widest text-brand-emerald">Course Catalog • All Available Now</p>
+          <h2 class="mt-1.5 font-serif text-3xl font-bold tracking-tight text-brand-ink sm:text-4xl">
+            Curated Mixed-Topic Courses
+          </h2>
+          <p class="mt-2 max-w-2xl text-sm text-brand-muted sm:text-base">
+            Har course ka syllabus, modules, aur instant preview tayyar hai. Free courses foran unlock karein ya paid cohorts ke liye WhatsApp par seat reserve karein.
+          </p>
+        </div>
+
+        <!-- Search + Sort + Price -->
+        <div class="flex flex-wrap items-center gap-2.5">
+          <div class="relative min-w-[220px] flex-1 sm:flex-initial">
+            <input
+              id="courseSearch"
+              type="search"
+              placeholder="Search topic, tool, skill..."
+              class="w-full rounded-xl border border-brand-ink/15 bg-white py-2.5 pl-9 pr-3 text-sm text-brand-ink shadow-sm placeholder:text-stone-400 focus:border-brand-emerald focus:outline-none focus:ring-2 focus:ring-brand-emerald/15"
+            />
+            <svg class="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-brand-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          </div>
+
+          <select id="sortSelect" aria-label="Sort courses" class="rounded-xl border border-brand-ink/15 bg-white px-3.5 py-2.5 text-sm font-semibold text-brand-ink shadow-sm focus:border-brand-emerald focus:outline-none">
+            <option value="featured">Sort: Featured</option>
+            <option value="free-first">Free First</option>
+            <option value="paid-first">Paid First</option>
+            <option value="title-az">Title (A–Z)</option>
+          </select>
+
+          <div class="inline-flex rounded-xl border border-brand-ink/15 bg-white p-1 shadow-sm" role="group" aria-label="Price filter">
+            <button type="button" data-price="ALL" class="price-btn rounded-lg bg-brand-ink px-3 py-1.5 text-xs font-bold text-white">All</button>
+            <button type="button" data-price="FREE" class="price-btn rounded-lg px-3 py-1.5 text-xs font-bold text-brand-muted hover:text-brand-ink">Free</button>
+            <button type="button" data-price="PAID" class="price-btn rounded-lg px-3 py-1.5 text-xs font-bold text-brand-muted hover:text-brand-ink">Paid</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Category Tabs -->
+      <div id="categoryBar" class="mt-7 flex flex-wrap gap-2" role="tablist" aria-label="Categories"></div>
+
+      <!-- Results Count -->
+      <div class="mt-5 flex items-center justify-between text-xs font-semibold text-brand-muted">
+        <span id="resultsCount">Showing 6 of 6 available courses</span>
+        <button type="button" onclick="resetAllFilters()" class="text-brand-emerald hover:underline">Reset filters</button>
+      </div>
+
+      <!-- Grid -->
+      <div id="courseGrid" class="mt-6 grid gap-6 md:grid-cols-2 xl:grid-cols-3"></div>
+
+      <!-- Empty -->
+      <div id="emptyCourses" class="mt-8 hidden rounded-3xl border border-dashed border-brand-ink/25 bg-white p-12 text-center">
+        <p class="font-serif text-xl font-bold text-brand-ink">Koi course match nahi hua</p>
+        <p class="mt-1 text-sm text-brand-muted">Search ya category filter reset karke dubara dekhein.</p>
+        <button type="button" onclick="resetAllFilters()" class="mt-4 rounded-xl bg-brand-emerald px-5 py-2.5 text-sm font-bold text-white">Show All 6 Courses</button>
+      </div>
+    </section>
+
+    <!-- Outcomes & Credibility -->
+    <section id="outcomes" class="border-y border-brand-ink/10 bg-white py-16">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="grid gap-10 lg:grid-cols-12 lg:items-center">
+          <div class="lg:col-span-5">
+            <p class="text-xs font-extrabold uppercase tracking-widest text-brand-gold">Why Falah Stands Out</p>
+            <h2 class="mt-2 font-serif text-3xl font-bold tracking-tight text-brand-ink sm:text-4xl">
+              Designed for real execution, not passive slides.
+            </h2>
+            <p class="mt-4 text-sm leading-relaxed text-brand-muted sm:text-base">
+              Chahe aap pehli baar AI tools aur Canva seekh rahe hon ya n8n automation aur client proposals se earning shuru karna chahein—har track mein practical checklist shamil hai.
+            </p>
+            <div class="mt-6 rounded-2xl border border-brand-ink/10 bg-brand-ivory p-5">
+              <p class="text-xs font-bold uppercase tracking-wider text-brand-emerald">Instructor &amp; Academy Desk</p>
+              <p class="mt-1.5 text-sm font-semibold text-brand-ink">Nawab Khan — Founder &amp; Lead Mentor</p>
+              <p class="mt-1 text-xs text-brand-muted">Direct WhatsApp guidance (+923301258325) aur email support (nawabkhan1818@gmail.com).</p>
+            </div>
+          </div>
+
+          <div class="grid gap-5 sm:grid-cols-2 lg:col-span-7">
+            <div class="rounded-3xl border border-brand-ink/10 bg-brand-ivory p-6">
+              <p class="text-xs font-bold text-brand-emerald">STUDENT OUTCOME</p>
+              <p class="mt-3 text-sm leading-relaxed text-brand-ink">“Free CapCut aur Canva tracks se maine pehle week mein apna portfolio banaya, phir paid automation track ke zariye clients handle kiye.”</p>
+              <p class="mt-4 text-xs font-bold text-brand-muted">— Hamza R., Lahore</p>
+            </div>
+            <div class="rounded-3xl border border-brand-ink/10 bg-brand-ivory p-6">
+              <p class="text-xs font-bold text-brand-gold">STUDENT OUTCOME</p>
+              <p class="mt-3 text-sm leading-relaxed text-brand-ink">“WhatsApp enrollment sab se asaan tha. Koi confusing checkout nahi—seedha course details aur batch timing clear ho gayi.”</p>
+              <p class="mt-4 text-xs font-bold text-brand-muted">— Ayesha K., Islamabad</p>
+            </div>
+            <div class="rounded-3xl border border-brand-ink/10 bg-brand-ivory p-6">
+              <p class="text-xs font-bold text-brand-emerald">MIXED MODEL</p>
+              <p class="mt-2 text-sm text-brand-muted">3 free foundation courses zero barrier ke sath aur 3 paid cohorts deep mentorship ke sath.</p>
+            </div>
+            <div class="rounded-3xl border border-brand-ink/10 bg-brand-ivory p-6">
+              <p class="text-xs font-bold text-brand-gold">READY SYLLABUS</p>
+              <p class="mt-2 text-sm text-brand-muted">Har course mein modules, outcomes, aur interactive lesson preview pehle se maujood hain.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How It Works -->
+    <section id="how-it-works" class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+      <div class="max-w-2xl">
+        <p class="text-xs font-extrabold uppercase tracking-widest text-brand-emerald">Enrollment Flow</p>
+        <h2 class="mt-1.5 font-serif text-3xl font-bold text-brand-ink">How Falah Works</h2>
+      </div>
+      <div class="mt-8 grid gap-6 md:grid-cols-3">
+        <div class="rounded-3xl border border-brand-ink/10 bg-white p-6 shadow-card">
+          <span class="inline-flex h-10 w-10 items-center justify-center rounded-2xl bg-brand-emeraldMint text-sm font-extrabold text-brand-emeraldDeep">01</span>
+          <h3 class="mt-4 text-lg font-bold text-brand-ink">Preview Curriculum</h3>
+          <p class="mt-2 text-sm text-brand-muted">Kisi bhi course ka syllabus, lessons, aur interactive preview kholein aur apni wishlist mein save karein.</p>
+        </div>
+        <div class="rounded-3xl border border-brand-ink/10 bg-white p-6 shadow-card">
+          <span class="inline-flex h-10 w-10 items-center justify-center rounded-2xl bg-brand-goldSoft text-sm font-extrabold text-brand-gold">02</span>
+          <h3 class="mt-4 text-lg font-bold text-brand-ink">Free Access or Paid WhatsApp</h3>
+          <p class="mt-2 text-sm text-brand-muted">Free courses foran unlock karein; paid cohorts ke liye pre-filled message ke sath <strong>+923301258325</strong> par seat lock karein.</p>
+        </div>
+        <div class="rounded-3xl border border-brand-ink/10 bg-white p-6 shadow-card">
+          <span class="inline-flex h-10 w-10 items-center justify-center rounded-2xl bg-brand-emerald text-sm font-extrabold text-white">03</span>
+          <h3 class="mt-4 text-lg font-bold text-brand-ink">Ship &amp; Grow</h3>
+          <p class="mt-2 text-sm text-brand-muted">Practical deliverables mukammal karein aur apni skills ko freelancing ya business mein lagayein.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="border-t border-brand-ink/10 bg-white py-16">
+      <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+        <p class="text-xs font-extrabold uppercase tracking-widest text-brand-emerald">Questions &amp; Answers</p>
+        <h2 class="mt-1.5 font-serif text-3xl font-bold text-brand-ink">Frequently Asked Questions</h2>
+        <div id="faqList" class="mt-8 space-y-3"></div>
+      </div>
+    </section>
+
+    <!-- Contact & Quick Inquiry -->
+    <section id="contact" class="bg-brand-ink text-white">
+      <div class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+        <div class="grid gap-10 lg:grid-cols-12">
+          <div class="lg:col-span-5">
+            <p class="text-xs font-extrabold uppercase tracking-widest text-emerald-300">Direct Support</p>
+            <h2 class="mt-2 font-serif text-3xl font-bold">Talk to Falah Team</h2>
+            <p class="mt-3 text-sm leading-relaxed text-stone-300">
+              Batch timings, fee details, ya custom guidance ke liye direct WhatsApp ya email use karein.
+            </p>
+
+            <div class="mt-6 space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-white/10 bg-white/5 p-4">
+                <div>
+                  <p class="text-[11px] font-semibold uppercase tracking-wider text-emerald-300">WhatsApp</p>
+                  <p class="text-base font-bold">+923301258325</p>
+                </div>
+                <button type="button" onclick="copyText('+923301258325', 'WhatsApp number copied!')" class="rounded-xl bg-white/10 px-3.5 py-2 text-xs font-bold hover:bg-white/20">Copy</button>
+              </div>
+              <div class="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-white/10 bg-white/5 p-4">
+                <div>
+                  <p class="text-[11px] font-semibold uppercase tracking-wider text-amber-300">Email</p>
+                  <p class="break-all text-base font-bold">nawabkhan1818@gmail.com</p>
+                </div>
+                <button type="button" onclick="copyText('nawabkhan1818@gmail.com', 'Email copied!')" class="rounded-xl bg-white/10 px-3.5 py-2 text-xs font-bold hover:bg-white/20">Copy</button>
+              </div>
+            </div>
+          </div>
+
+          <form id="inquiryForm" class="rounded-3xl border border-white/10 bg-white/5 p-6 sm:p-7 lg:col-span-7">
+            <h3 class="text-lg font-bold">Quick Inquiry</h3>
+            <p class="mt-1 text-xs text-stone-300">Apna sawaal likhein aur WhatsApp ya Email ke zariye foran bhejein.</p>
+            <div class="mt-5 grid gap-4 sm:grid-cols-2">
+              <div>
+                <label for="inqName" class="block text-xs font-semibold text-stone-200">Your Name</label>
+                <input id="inqName" type="text" required placeholder="e.g. Tariq Mahmood" class="mt-1.5 w-full rounded-xl border border-white/15 bg-white/10 px-3.5 py-2.5 text-sm text-white placeholder:text-stone-400 focus:border-emerald-400 focus:outline-none" />
+              </div>
+              <div>
+                <label for="inqCourse" class="block text-xs font-semibold text-stone-200">Course Interest</label>
+                <select id="inqCourse" class="mt-1.5 w-full rounded-xl border border-white/15 bg-brand-emeraldDeep px-3.5 py-2.5 text-sm text-white focus:border-emerald-400 focus:outline-none">
+                  <option value="General Inquiry">General Inquiry</option>
+                  <option value="AI Video Storytelling & CapCut Mastery (Free)">AI Video Storytelling &amp; CapCut Mastery (Free)</option>
+                  <option value="Canva Ads, Thumbnails & Brand Kits (Free)">Canva Ads, Thumbnails &amp; Brand Kits (Free)</option>
+                  <option value="n8n & AI Agents Workflow Automation (Paid)">n8n &amp; AI Agents Workflow Automation (Paid)</option>
+                  <option value="Web & No-Code Game Publishing (Paid)">Web &amp; No-Code Game Publishing (Paid)</option>
+                  <option value="UI/UX Wireframing & Product Thinking (Free)">UI/UX Wireframing &amp; Product Thinking (Free)</option>
+                  <option value="Freelancing & Client Proposals Blueprint (Paid)">Freelancing &amp; Client Proposals Blueprint (Paid)</option>
+                </select>
+              </div>
+            </div>
+            <div class="mt-4">
+              <label for="inqMessage" class="block text-xs font-semibold text-stone-200">Message</label>
+              <textarea id="inqMessage" rows="3" required placeholder="Mujhe batch timing aur fee details chahiye..." class="mt-1.5 w-full rounded-xl border border-white/15 bg-white/10 px-3.5 py-2.5 text-sm text-white placeholder:text-stone-400 focus:border-emerald-400 focus:outline-none"></textarea>
+            </div>
+            <div class="mt-5 flex flex-wrap gap-3">
+              <button type="submit" class="flex-1 rounded-xl bg-brand-emerald px-5 py-3 text-sm font-bold text-white transition hover:bg-emerald-600">
+                Send via WhatsApp
+              </button>
+              <button type="button" onclick="sendInquiryEmail()" class="rounded-xl border border-white/20 bg-white/10 px-5 py-3 text-sm font-bold text-white transition hover:bg-white/20">
+                Send via Email
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <div class="mt-12 flex flex-col items-center justify-between gap-3 border-t border-white/10 pt-6 text-xs text-stone-400 sm:flex-row">
+          <p>© <span id="footerYear"></span> Falah Academy. All 6 courses available now.</p>
+          <p>WhatsApp: +923301258325 • Email: nawabkhan1818@gmail.com</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Saved Courses Drawer -->
+  <div id="savedDrawer" class="fixed inset-0 z-50 hidden justify-end bg-brand-ink/50 backdrop-blur-sm" role="dialog" aria-modal="true" aria-label="Saved courses">
+    <div class="flex h-full w-full max-w-md flex-col bg-white shadow-2xl">
+      <div class="flex items-center justify-between border-b border-stone-200 px-6 py-4">
+        <div>
+          <h3 class="font-serif text-xl font-bold text-brand-ink">Saved Courses</h3>
+          <p class="text-xs text-brand-muted">Your Falah shortlist</p>
+        </div>
+        <button type="button" onclick="closeSavedDrawer()" class="rounded-xl p-2 text-stone-500 hover:bg-stone-100" aria-label="Close saved drawer">✕</button>
+      </div>
+      <div id="savedList" class="flex-1 space-y-3 overflow-y-auto p-6"></div>
+      <div class="border-t border-stone-200 p-5">
+        <button type="button" onclick="closeSavedDrawer(); openEnrollModal(null);" class="w-full rounded-xl bg-brand-emerald py-3 text-sm font-bold text-white hover:bg-brand-emeraldDeep">
+          Ask About Saved Courses on WhatsApp
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Curriculum & Lesson Preview Modal -->
+  <div id="curriculumModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-brand-ink/60 p-4 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="currTitle">
+    <div class="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-3xl bg-white p-6 shadow-2xl sm:p-8">
+      <div class="flex items-start justify-between gap-4">
+        <div>
+          <div id="currBadges" class="flex flex-wrap items-center gap-2"></div>
+          <h3 id="currTitle" class="mt-3 font-serif text-2xl font-bold text-brand-ink sm:text-3xl"></h3>
+          <p id="currSummary" class="mt-2 text-sm leading-relaxed text-brand-muted"></p>
+        </div>
+        <button type="button" onclick="closeCurriculumModal()" class="rounded-xl p-2 text-stone-500 hover:bg-stone-100" aria-label="Close curriculum">✕</button>
+      </div>
+
+      <!-- Interactive Lesson Player Preview -->
+      <div class="mt-6 rounded-2xl border border-brand-ink/10 bg-brand-ivory p-5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="text-xs font-extrabold uppercase tracking-wider text-brand-emerald">Interactive Lesson Preview</span>
+          <span id="lessonDurationBadge" class="rounded-lg bg-white px-2.5 py-1 text-xs font-semibold text-brand-ink border border-stone-200">04:30</span>
+        </div>
+        <h4 id="activeLessonTitle" class="mt-2 text-base font-bold text-brand-ink"></h4>
+        <p id="activeLessonNotes" class="mt-1.5 text-sm leading-relaxed text-brand-muted"></p>
+        <div id="lessonTabs" class="mt-4 flex flex-wrap gap-2"></div>
+      </div>
+
+      <!-- Outcomes & Requirements -->
+      <div class="mt-6 grid gap-4 sm:grid-cols-2">
+        <div class="rounded-2xl border border-stone-200 p-4">
+          <p class="text-xs font-extrabold uppercase tracking-wider text-brand-emerald">Outcomes</p>
+          <ul id="currOutcomes" class="mt-2.5 space-y-2 text-sm text-brand-ink"></ul>
+        </div>
+        <div class="rounded-2xl border border-stone-200 p-4">
+          <p class="text-xs font-extrabold uppercase tracking-wider text-brand-gold">Requirements</p>
+          <ul id="currReqs" class="mt-2.5 space-y-2 text-sm text-brand-ink"></ul>
+        </div>
+      </div>
+
+      <div class="mt-7 flex flex-col gap-3 sm:flex-row sm:justify-end">
+        <button type="button" onclick="closeCurriculumModal()" class="rounded-xl border border-stone-300 px-5 py-3 text-sm font-bold text-brand-ink hover:bg-stone-50">Close</button>
+        <button type="button" id="currEnrollBtn" class="rounded-xl bg-brand-emerald px-6 py-3 text-sm font-bold text-white hover:bg-brand-emeraldDeep">Enroll Now</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Smart Enrollment Modal (Free Instant vs Paid WhatsApp) -->
+  <div id="enrollModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-brand-ink/60 p-4 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="enrollHeading">
+    <div class="w-full max-w-lg rounded-3xl bg-white p-6 shadow-2xl sm:p-7">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <span id="enrollModeBadge" class="inline-flex rounded-full bg-brand-emeraldMint px-3 py-1 text-xs font-bold text-brand-emeraldDeep">Available Now</span>
+          <h3 id="enrollHeading" class="mt-2.5 font-serif text-2xl font-bold text-brand-ink">Enroll in Falah</h3>
+          <p id="enrollSub" class="mt-1 text-xs text-brand-muted"></p>
+        </div>
+        <button type="button" onclick="closeEnrollModal()" class="rounded-xl p-2 text-stone-500 hover:bg-stone-100" aria-label="Close enrollment">✕</button>
+      </div>
+
+      <div class="mt-5 space-y-4">
+        <div>
+          <label for="enrollName" class="block text-xs font-bold text-brand-ink">Student Name</label>
+          <input id="enrollName" type="text" placeholder="e.g. Sana Tariq" class="mt-1.5 w-full rounded-xl border border-stone-300 px-3.5 py-2.5 text-sm focus:border-brand-emerald focus:outline-none" />
+        </div>
+        <div>
+          <label for="enrollTiming" class="block text-xs font-bold text-brand-ink">Preferred Timing</label>
+          <select id="enrollTiming" class="mt-1.5 w-full rounded-xl border border-stone-300 bg-white px-3.5 py-2.5 text-sm focus:border-brand-emerald focus:outline-none">
+            <option value="Self-paced / Flexible">Self-paced / Flexible</option>
+            <option value="Evening Batch (PKT)">Evening Batch (PKT)</option>
+            <option value="Weekend Session">Weekend Session</option>
+          </select>
+        </div>
+        <div>
+          <div class="flex items-center justify-between">
+            <label for="enrollWaText" class="block text-xs font-bold text-brand-ink">WhatsApp Message (+923301258325)</label>
+            <button type="button" onclick="copyText(document.getElementById('enrollWaText').value, 'Message copied!')" class="text-xs font-bold text-brand-emerald hover:underline">Copy</button>
+          </div>
+          <textarea id="enrollWaText" rows="4" readonly class="mt-1.5 w-full rounded-xl border border-stone-200 bg-brand-ivory p-3 text-xs leading-relaxed text-brand-ink focus:outline-none"></textarea>
+        </div>
+      </div>
+
+      <div class="mt-6 flex flex-col gap-2.5 sm:flex-row">
+        <button type="button" id="freeInstantBtn" onclick="unlockFreeAccess()" class="hidden flex-1 rounded-xl bg-brand-ink px-4 py-3 text-sm font-bold text-white hover:bg-stone-800">
+          Unlock Free Preview
+        </button>
+        <a id="enrollWaLink" href="#" target="_blank" rel="noopener noreferrer" class="flex-1 inline-flex items-center justify-center rounded-xl bg-brand-emerald px-4 py-3 text-sm font-bold text-white hover:bg-brand-emeraldDeep">
+          Open WhatsApp
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const WA_NUMBER = '923301258325';
+    const EMAIL_ADDR = 'nawabkhan1818@gmail.com';
+
+    const CATEGORIES = [
+      'All',
+      'AI & Automation',
+      'Design & Video',
+      'Web & Tech',
+      'Freelancing & Career',
+    ];
+
+    const COURSES = [
+      {
+        id: 'ai-video-capcut',
+        title: 'AI Video Storytelling & CapCut Mastery',
+        category: 'Design & Video',
+        pricing: 'FREE',
+        priceLabel: 'Free',
+        status: 'Available Now',
+        modules: 5,
+        lessons: 18,
+        duration: '3.5 Hours',
+        level: 'Beginner',
+        featuredRank: 1,
+        summary: 'Short-form videos, AI scripts, captions, aur hooks ke sath engaging reels aur explainers banayein.',
+        outcomes: ['Write high-retention hooks', 'Clean audio & auto-captions', 'Export ready-to-post reels'],
+        requirements: ['Smartphone ya laptop', 'Free CapCut app'],
+        previewLessons: [
+          { title: 'Lesson 1: 3-Second Hook Formula', duration: '05:10', notes: 'Pehle 3 seconds mein viewer ko rokne ke liye visual + voice contrast ka istemal.' },
+          { title: 'Lesson 2: Rhythm Cuts & B-Roll', duration: '07:40', notes: 'Beat markers aur jump cuts se boring pauses khatam karein.' },
+          { title: 'Lesson 3: Readability & Export Specs', duration: '04:20', notes: 'Safe margins, font contrast, aur crisp bitrate settings.' },
+        ],
+      },
+      {
+        id: 'canva-brand-kits',
+        title: 'Canva Ads, Thumbnails & Brand Kits',
+        category: 'Design & Video',
+        pricing: 'FREE',
+        priceLabel: 'Free',
+        status: 'Available Now',
+        modules: 4,
+        lessons: 14,
+        duration: '2.5 Hours',
+        level: 'Beginner',
+        featuredRank: 2,
+        summary: 'Social ads, YouTube thumbnails, aur reusable brand kits design karne ka clean practical system.',
+        outcomes: ['Build a consistent brand palette', 'Design high-CTR thumbnails', 'Create reusable templates'],
+        requirements: ['Free Canva account', 'Basic browser access'],
+        previewLessons: [
+          { title: 'Lesson 1: Hierarchy in Thumbnails', duration: '06:00', notes: 'Ek focal subject aur 2–3 words ka rule.' },
+          { title: 'Lesson 2: Brand Kit Setup', duration: '05:15', notes: 'Logos, colors, aur fonts ko lock karein.' },
+        ],
+      },
+      {
+        id: 'n8n-ai-agents',
+        title: 'n8n & AI Agents Workflow Automation',
+        category: 'AI & Automation',
+        pricing: 'PAID',
+        priceLabel: 'PKR 4,500',
+        status: 'Available Now',
+        modules: 8,
+        lessons: 32,
+        duration: '7 Weeks',
+        level: 'Intermediate',
+        featuredRank: 3,
+        summary: 'Webhooks, AI nodes, CRM sheets, aur WhatsApp/email alerts ko connect kar ke real workflows chalayein.',
+        outcomes: ['Build multi-step AI agent flows', 'Handle retries & fallbacks', 'Deploy client-ready automations'],
+        requirements: ['Basic API/JSON familiarity', 'Laptop with stable internet'],
+        previewLessons: [
+          { title: 'Lesson 1: Node Graph Thinking', duration: '08:10', notes: 'Triggers, transforms, aur error branches ka structure.' },
+          { title: 'Lesson 2: Guardrails for AI Output', duration: '06:50', notes: 'Schema validation se hallucinated payloads rokein.' },
+        ],
+      },
+      {
+        id: 'web-game-publishing',
+        title: 'Web & No-Code Game Publishing',
+        category: 'Web & Tech',
+        pricing: 'PAID',
+        priceLabel: 'PKR 5,000',
+        status: 'Available Now',
+        modules: 7,
+        lessons: 28,
+        duration: '6 Weeks',
+        level: 'Beginner to Mid',
+        featuredRank: 4,
+        summary: 'Interactive web apps aur playable browser games banayein, polish karein, aur live publish karein.',
+        outcomes: ['Game loops, scoring & HUD polish', 'Mobile touch controls', 'Live web hosting & sharing'],
+        requirements: ['Laptop/PC', 'Curiosity to build & test'],
+        previewLessons: [
+          { title: 'Lesson 1: Frame-Rate Independent Loop', duration: '07:25', notes: 'Delta time se different screens par consistent speed.' },
+          { title: 'Lesson 2: Juice & Feedback', duration: '05:50', notes: 'Micro-animations aur sound cues se game responsive banayein.' },
+        ],
+      },
+      {
+        id: 'uiux-wireframing',
+        title: 'UI/UX Wireframing & Product Thinking',
+        category: 'Web & Tech',
+        pricing: 'FREE',
+        priceLabel: 'Free',
+        status: 'Available Now',
+        modules: 4,
+        lessons: 15,
+        duration: '3 Hours',
+        level: 'All Levels',
+        featuredRank: 5,
+        summary: 'User flows, low-fidelity wireframes, aur conversion-focused layouts sochne ka structured framework.',
+        outcomes: ['Map onboarding journeys', 'Sketch fast wireframes', 'Audit usability friction'],
+        requirements: ['Paper/pen ya free whiteboard tool', 'No prior design degree'],
+        previewLessons: [
+          { title: 'Lesson 1: Jobs-to-be-Done Mapping', duration: '06:15', notes: 'Features se pehle user ka real kaam samjhein.' },
+          { title: 'Lesson 2: Wireframe Before Polish', duration: '04:55', notes: 'Colors se pehle layout hierarchy verify karein.' },
+        ],
+      },
+      {
+        id: 'freelancing-proposals',
+        title: 'Freelancing & Client Proposals Blueprint',
+        category: 'Freelancing & Career',
+        pricing: 'PAID',
+        priceLabel: 'PKR 3,500',
+        status: 'Available Now',
+        modules: 6,
+        lessons: 22,
+        duration: '4 Weeks',
+        level: 'All Levels',
+        featuredRank: 6,
+        summary: 'High-signal proposals, discovery calls, milestones, aur respectful client communication ka playbook.',
+        outcomes: ['Write tailored problem-first pitches', 'Price retainers & scope clearly', 'Deliver clean handoffs'],
+        requirements: ['At least 1 sample/draft work', 'Commitment to weekly reviews'],
+        previewLessons: [
+          { title: 'Lesson 1: Anatomy of a Winning Pitch', duration: '07:05', notes: 'Generic templates chor kar specific proof dikhayein.' },
+          { title: 'Lesson 2: Scope & Revisions', duration: '05:40', notes: 'Boundary setting se disputes kam karein.' },
+        ],
+      },
+    ];
+
+    const FAQS = [
+      { q: 'Kya waqai sab 6 courses abhi available hain?', a: 'Haan, tamam 6 courses Available Now hain. Free courses foran preview/unlock ho sakte hain aur paid cohorts ke liye WhatsApp par seat book hoti hai.' },
+      { q: 'Free aur Paid courses mein kya farq hai?', a: 'Free courses buniyadi skills aur workflows ke liye hain. Paid courses mein deeper projects, templates, aur direct WhatsApp mentorship shamil hoti hai.' },
+      { q: 'Enrollment ke liye payment gateway zaroori hai?', a: 'Nahi, aap direct +923301258325 par WhatsApp message bhej kar batch details aur payment instructions le sakte hain.' },
+      { q: 'Kya main ek se zyada courses save kar sakta hoon?', a: 'Haan, har card par Save button dabayein aur header mein Saved drawer se apni shortlist dekhein.' },
+    ];
+
+    // State
+    let activeCategory = 'All';
+    let activePrice = 'ALL';
+    let activeSort = 'featured';
+    let searchText = '';
+    let savedIds = new Set(JSON.parse(localStorage.getItem('falah_saved') || '[]'));
+    let currentEnrollCourse = null;
+
+    document.getElementById('footerYear').textContent = new Date().getFullYear();
+
+    function persistSaved() {
+      localStorage.setItem('falah_saved', JSON.stringify([...savedIds]));
+      updateSavedBadge();
+    }
+
+    function updateSavedBadge() {
+      document.getElementById('savedCountBadge').textContent = savedIds.size;
+    }
+
+    function toggleSaveCourse(id) {
+      if (savedIds.has(id)) {
+        savedIds.delete(id);
+        showToast('Removed from Saved');
+      } else {
+        savedIds.add(id);
+        showToast('Saved to your Falah list');
+      }
+      persistSaved();
+      renderCourses();
+      renderSavedDrawer();
+    }
+
+    function renderCategoryBar() {
+      const bar = document.getElementById('categoryBar');
+      bar.innerHTML = CATEGORIES.map((cat) => {
+        const active = cat === activeCategory;
+        return `
+          <button type="button" role="tab" aria-selected="${active}" onclick="setCategory('${cat.replace(/'/g, "\\'")}')"
+            class="rounded-xl px-4 py-2 text-xs font-bold transition sm:text-sm ${
+              active
+                ? 'bg-brand-emerald text-white shadow-sm'
+                : 'border border-brand-ink/15 bg-white text-brand-muted hover:border-brand-emerald hover:text-brand-ink'
+            }">
+            ${cat}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function setCategory(cat) {
+      activeCategory = cat;
+      renderCategoryBar();
+      renderCourses();
+    }
+
+    function jumpToCategory(cat) {
+      setCategory(cat);
+      document.getElementById('courses').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function focusCourseSearch() {
+      const el = document.getElementById('courseSearch');
+      el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      setTimeout(() => el.focus(), 250);
+    }
+
+    document.querySelectorAll('.price-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activePrice = btn.dataset.price;
+        document.querySelectorAll('.price-btn').forEach((b) => {
+          const isSel = b.dataset.price === activePrice;
+          b.className = `price-btn rounded-lg px-3 py-1.5 text-xs font-bold ${
+            isSel ? 'bg-brand-ink text-white' : 'text-brand-muted hover:text-brand-ink'
+          }`;
+        });
+        renderCourses();
+      });
+    });
+
+    document.getElementById('sortSelect').addEventListener('change', (e) => {
+      activeSort = e.target.value;
+      renderCourses();
+    });
+
+    document.getElementById('courseSearch').addEventListener('input', (e) => {
+      searchText = e.target.value.trim().toLowerCase();
+      renderCourses();
+    });
+
+    function resetAllFilters() {
+      activeCategory = 'All';
+      activePrice = 'ALL';
+      activeSort = 'featured';
+      searchText = '';
+      document.getElementById('courseSearch').value = '';
+      document.getElementById('sortSelect').value = 'featured';
+      document.querySelectorAll('.price-btn').forEach((b, i) => {
+        b.className = `price-btn rounded-lg px-3 py-1.5 text-xs font-bold ${
+          i === 0 ? 'bg-brand-ink text-white' : 'text-brand-muted hover:text-brand-ink'
+        }`;
+      });
+      renderCategoryBar();
+      renderCourses();
+    }
+
+    function courseThumbSVG(course) {
+      const palettes = {
+        'AI & Automation': ['#07423A', '#0B5D52', '#DDF3EE'],
+        'Design & Video': ['#6B440A', '#C48A2A', '#FDF4E3'],
+        'Web & Tech': ['#0F2321', '#1D4ED8', '#DBEAFE'],
+        'Freelancing & Career': ['#14532D', '#15803D', '#DCFCE7'],
+      };
+      const [c1, c2, c3] = palettes[course.category] || ['#07423A', '#0B5D52', '#DDF3EE'];
+      return `
+        <div class="relative overflow-hidden rounded-2xl bg-gradient-to-br from-[${c1}] to-[${c2}] p-4 text-white">
+          <svg class="h-24 w-full" viewBox="0 0 360 96" fill="none" aria-hidden="true">
+            <circle cx="315" cy="18" r="44" fill="${c3}" fill-opacity="0.18"/>
+            <rect x="0" y="10" width="120" height="10" rx="5" fill="${c3}" fill-opacity="0.75"/>
+            <rect x="0" y="30" width="190" height="7" rx="3.5" fill="#FFFFFF" fill-opacity="0.45"/>
+            <rect x="0" y="54" width="96" height="24" rx="8" fill="#FFFFFF" fill-opacity="0.16"/>
+            <text x="12" y="70" fill="#FFFFFF" font-size="11" font-weight="700" font-family="Plus Jakarta Sans, sans-serif">${course.modules} Modules</text>
+            <rect x="106" y="54" width="96" height="24" rx="8" fill="#FFFFFF" fill-opacity="0.16"/>
+            <text x="118" y="70" fill="#FFFFFF" font-size="11" font-weight="700" font-family="Plus Jakarta Sans, sans-serif">${course.lessons} Lessons</text>
+          </svg>
+        </div>
+      `;
+    }
+
+    function renderCourses() {
+      const grid = document.getElementById('courseGrid');
+      const empty = document.getElementById('emptyCourses');
+      const countEl = document.getElementById('resultsCount');
+
+      let list = COURSES.filter((c) => {
+        const catOk = activeCategory === 'All' || c.category === activeCategory;
+        const priceOk = activePrice === 'ALL' || c.pricing === activePrice;
+        const qOk =
+          !searchText ||
+          c.title.toLowerCase().includes(searchText) ||
+          c.category.toLowerCase().includes(searchText) ||
+          c.summary.toLowerCase().includes(searchText);
+        return catOk && priceOk && qOk;
+      });
+
+      if (activeSort === 'free-first') list.sort((a, b) => (a.pricing === b.pricing ? 0 : a.pricing === 'FREE' ? -1 : 1));
+      if (activeSort === 'paid-first') list.sort((a, b) => (a.pricing === b.pricing ? 0 : a.pricing === 'PAID' ? -1 : 1));
+      if (activeSort === 'title-az') list.sort((a, b) => a.title.localeCompare(b.title));
+
+      countEl.textContent = `Showing ${list.length} of ${COURSES.length} available courses`;
+
+      if (!list.length) {
+        grid.innerHTML = '';
+        empty.classList.remove('hidden');
+        return;
+      }
+      empty.classList.add('hidden');
+
+      grid.innerHTML = list.map((c) => {
+        const isFree = c.pricing === 'FREE';
+        const isSaved = savedIds.has(c.id);
+        return `
+          <article class="flex flex-col justify-between rounded-3xl border border-brand-ink/12 bg-white p-5 shadow-card transition hover:-translate-y-1 hover:shadow-editorial">
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <span class="rounded-full px-3 py-1 text-xs font-extrabold ${
+                    isFree ? 'bg-emerald-100 text-emerald-900' : 'bg-brand-goldSoft text-brand-gold'
+                  }">${c.priceLabel}</span>
+                  <span class="inline-flex items-center gap-1 rounded-full bg-brand-ivory px-2.5 py-1 text-[11px] font-bold text-brand-emeraldDeep border border-brand-ink/10">
+                    <span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span>${c.status}
+                  </span>
+                </div>
+                <button type="button" onclick="toggleSaveCourse('${c.id}')" aria-label="Save ${c.title}"
+                  class="rounded-xl border border-stone-200 px-2.5 py-1.5 text-xs font-bold transition ${
+                    isSaved ? 'bg-brand-goldSoft text-brand-gold border-brand-gold/30' : 'text-brand-muted hover:text-brand-ink'
+                  }">
+                  ${isSaved ? 'Saved' : 'Save'}
+                </button>
+              </div>
+
+              <div class="mt-4">${courseThumbSVG(c)}</div>
+
+              <p class="mt-4 text-[11px] font-bold uppercase tracking-wider text-brand-emerald">${c.category} • ${c.level}</p>
+              <h3 class="mt-1 font-serif text-xl font-bold leading-snug text-brand-ink">${c.title}</h3>
+              <p class="mt-2 text-sm leading-relaxed text-brand-muted">${c.summary}</p>
+            </div>
+
+            <div class="mt-5 border-t border-stone-100 pt-4">
+              <div class="mb-3.5 flex items-center justify-between text-xs font-semibold text-brand-muted">
+                <span>${c.duration}</span>
+                <span>${c.modules} Modules • ${c.lessons} Lessons</span>
+              </div>
+              <div class="flex gap-2.5">
+                <button type="button" onclick="openCurriculumModal('${c.id}')" class="flex-1 rounded-xl border border-brand-ink/20 px-3.5 py-2.5 text-xs font-bold text-brand-ink transition hover:bg-brand-ivory sm:text-sm">
+                  Syllabus
+                </button>
+                <button type="button" onclick="openEnrollModal('${c.id}')" class="flex-1 rounded-xl bg-brand-emerald px-3.5 py-2.5 text-xs font-bold text-white transition hover:bg-brand-emeraldDeep sm:text-sm">
+                  ${isFree ? 'Free Access' : 'Enroll Now'}
+                </button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    // Curriculum Modal
+    function openCurriculumModal(id) {
+      const c = COURSES.find((x) => x.id === id);
+      if (!c) return;
+      const isFree = c.pricing === 'FREE';
+      document.getElementById('currBadges').innerHTML = `
+        <span class="rounded-full px-3 py-1 text-xs font-extrabold ${isFree ? 'bg-emerald-100 text-emerald-900' : 'bg-brand-goldSoft text-brand-gold'}">${c.priceLabel}</span>
+        <span class="rounded-full bg-emerald-50 px-3 py-1 text-xs font-bold text-emerald-800">${c.status}</span>
+        <span class="rounded-full bg-brand-ivory px-3 py-1 text-xs font-semibold text-brand-ink">${c.category} • ${c.duration}</span>
+      `;
+      document.getElementById('currTitle').textContent = c.title;
+      document.getElementById('currSummary').textContent = c.summary;
+      document.getElementById('currOutcomes').innerHTML = c.outcomes.map((o) => `<li>• ${o}</li>`).join('');
+      document.getElementById('currReqs').innerHTML = c.requirements.map((r) => `<li>• ${r}</li>`).join('');
+
+      const tabs = document.getElementById('lessonTabs');
+      const selectLesson = (idx) => {
+        const l = c.previewLessons[idx];
+        document.getElementById('activeLessonTitle').textContent = l.title;
+        document.getElementById('activeLessonNotes').textContent = l.notes;
+        document.getElementById('lessonDurationBadge').textContent = l.duration;
+        [...tabs.children].forEach((btn, i) => {
+          btn.className = `rounded-lg px-3 py-1.5 text-xs font-bold ${
+            i === idx ? 'bg-brand-emerald text-white' : 'bg-white text-brand-ink border border-stone-200'
+          }`;
+        });
+      };
+
+      tabs.innerHTML = c.previewLessons.map((l, idx) => `<button type="button" data-idx="${idx}">Lesson ${idx + 1}</button>`).join('');
+      [...tabs.children].forEach((btn) => btn.addEventListener('click', () => selectLesson(Number(btn.dataset.idx))));
+      selectLesson(0);
+
+      const enrollBtn = document.getElementById('currEnrollBtn');
+      enrollBtn.textContent = isFree ? 'Unlock Free Course' : 'Enroll via WhatsApp';
+      enrollBtn.onclick = () => {
+        closeCurriculumModal();
+        openEnrollModal(c.id);
+      };
+
+      const modal = document.getElementById('curriculumModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeCurriculumModal() {
+      const modal = document.getElementById('curriculumModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    // Enrollment Modal
+    function openEnrollModal(courseId) {
+      currentEnrollCourse = courseId ? COURSES.find((c) => c.id === courseId) : null;
+      const isFree = currentEnrollCourse?.pricing === 'FREE';
+
+      document.getElementById('enrollModeBadge').textContent = currentEnrollCourse
+        ? `${currentEnrollCourse.status} • ${currentEnrollCourse.priceLabel}`
+        : 'Direct WhatsApp Desk';
+      document.getElementById('enrollHeading').textContent = currentEnrollCourse
+        ? currentEnrollCourse.title
+        : 'Enroll in Falah Academy';
+      document.getElementById('enrollSub').textContent = currentEnrollCourse
+        ? `${currentEnrollCourse.category} • ${currentEnrollCourse.duration} • ${currentEnrollCourse.modules} Modules`
+        : 'Apna course aur preferred timing select karein.';
+
+      const freeBtn = document.getElementById('freeInstantBtn');
+      freeBtn.classList.toggle('hidden', !isFree);
+
+      refreshEnrollMessage();
+
+      const modal = document.getElementById('enrollModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeEnrollModal() {
+      const modal = document.getElementById('enrollModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function refreshEnrollMessage() {
+      const name = document.getElementById('enrollName').value.trim();
+      const timing = document.getElementById('enrollTiming').value;
+      const savedTitles = [...savedIds].map((id) => COURSES.find((c) => c.id === id)?.title).filter(Boolean);
+
+      const courseLine = currentEnrollCourse
+        ? `Course: ${currentEnrollCourse.title} (${currentEnrollCourse.priceLabel} — Available Now)`
+        : savedTitles.length
+          ? `Saved Courses: ${savedTitles.join(', ')}`
+          : 'Inquiry: Available Free & Paid Courses';
+
+      const msg = [
+        'Assalam-o-Alaikum Falah Academy,',
+        courseLine,
+        `Timing: ${timing}`,
+        name ? `Student: ${name}` : null,
+      ].filter(Boolean).join('\n');
+
+      document.getElementById('enrollWaText').value = msg;
+      document.getElementById('enrollWaLink').href = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`;
+    }
+
+    function unlockFreeAccess() {
+      if (!currentEnrollCourse) return;
+      const id = currentEnrollCourse.id;
+      closeEnrollModal();
+      openCurriculumModal(id);
+      showToast('Free course preview unlocked!');
+    }
+
+    document.getElementById('enrollName').addEventListener('input', refreshEnrollMessage);
+    document.getElementById('enrollTiming').addEventListener('change', refreshEnrollMessage);
+
+    // Saved Drawer
+    function openSavedDrawer() {
+      renderSavedDrawer();
+      const d = document.getElementById('savedDrawer');
+      d.classList.remove('hidden');
+      d.classList.add('flex');
+    }
+
+    function closeSavedDrawer() {
+      const d = document.getElementById('savedDrawer');
+      d.classList.add('hidden');
+      d.classList.remove('flex');
+    }
+
+    function renderSavedDrawer() {
+      const box = document.getElementById('savedList');
+      const items = [...savedIds].map((id) => COURSES.find((c) => c.id === id)).filter(Boolean);
+      if (!items.length) {
+        box.innerHTML = `<div class="rounded-2xl border border-dashed border-stone-300 p-8 text-center text-sm text-brand-muted">Abhi koi course save nahi hua. Kisi bhi card par <strong>Save</strong> dabayein.</div>`;
+        return;
+      }
+      box.innerHTML = items.map((c) => `
+        <div class="rounded-2xl border border-stone-200 bg-brand-ivory p-4">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <span class="text-[11px] font-bold text-brand-emerald">${c.priceLabel} • ${c.status}</span>
+              <h4 class="font-bold text-brand-ink">${c.title}</h4>
+            </div>
+            <button type="button" onclick="toggleSaveCourse('${c.id}')" class="text-xs font-bold text-stone-500 hover:text-red-600">Remove</button>
+          </div>
+          <div class="mt-3 flex gap-2">
+            <button type="button" onclick="closeSavedDrawer(); openCurriculumModal('${c.id}');" class="rounded-lg border border-stone-300 bg-white px-3 py-1.5 text-xs font-bold text-brand-ink">Syllabus</button>
+            <button type="button" onclick="closeSavedDrawer(); openEnrollModal('${c.id}');" class="rounded-lg bg-brand-emerald px-3 py-1.5 text-xs font-bold text-white">Enroll</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // FAQ
+    function renderFAQ() {
+      const container = document.getElementById('faqList');
+      container.innerHTML = FAQS.map((f, idx) => `
+        <div class="rounded-2xl border border-brand-ink/12 bg-brand-ivory overflow-hidden">
+          <button type="button" onclick="toggleFaq(${idx})" class="flex w-full items-center justify-between px-5 py-4 text-left text-sm font-bold text-brand-ink sm:text-base">
+            <span>${f.q}</span>
+            <span id="faqIcon-${idx}" class="ml-4 text-brand-emerald">+</span>
+          </button>
+          <div id="faqBody-${idx}" class="hidden border-t border-brand-ink/10 bg-white px-5 py-4 text-sm leading-relaxed text-brand-muted">
+            ${f.a}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function toggleFaq(idx) {
+      const body = document.getElementById(`faqBody-${idx}`);
+      const icon = document.getElementById(`faqIcon-${idx}`);
+      const open = !body.classList.contains('hidden');
+      body.classList.toggle('hidden', open);
+      icon.textContent = open ? '+' : '−';
+    }
+
+    // Quick Inquiry Form
+    document.getElementById('inquiryForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('inqName').value.trim();
+      const course = document.getElementById('inqCourse').value;
+      const msg = document.getElementById('inqMessage').value.trim();
+      const text = `Assalam-o-Alaikum Falah,\nName: ${name}\nCourse: ${course}\nMessage: ${msg}`;
+      window.open(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(text)}`, '_blank', 'noopener,noreferrer');
+    });
+
+    function sendInquiryEmail() {
+      const name = document.getElementById('inqName').value.trim() || 'Student';
+      const course = document.getElementById('inqCourse').value;
+      const msg = document.getElementById('inqMessage').value.trim();
+      const body = `Name: ${name}\nCourse: ${course}\n\n${msg}`;
+      window.location.href = `mailto:${EMAIL_ADDR}?subject=${encodeURIComponent('Falah Academy Inquiry: ' + course)}&body=${encodeURIComponent(body)}`;
+    }
+
+    // Clipboard + Toast
+    function copyText(text, label) {
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        showToast(label || 'Copied!');
+      } catch {
+        showToast('Copy failed');
+      }
+    }
+
+    let toastTimer;
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toastMessage').textContent = message;
+      toast.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.add('hidden'), 2400);
+    }
+
+    ['curriculumModal', 'enrollModal', 'savedDrawer'].forEach((id) => {
+      document.getElementById(id).addEventListener('click', (e) => {
+        if (e.target.id === id) {
+          if (id === 'curriculumModal') closeCurriculumModal();
+          if (id === 'enrollModal') closeEnrollModal();
+          if (id === 'savedDrawer') closeSavedDrawer();
+        }
+      });
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeCurriculumModal();
+        closeEnrollModal();
+        closeSavedDrawer();
+      }
+    });
+
+    updateSavedBadge();
+    renderCategoryBar();
+    renderCourses();
+    renderFAQ();
+  </script>
+</body>
+</html>
